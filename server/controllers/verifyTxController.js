@@ -45,7 +45,7 @@ const verifyTransaction = async (req, res) => {
         verified: false,
         exists: false,
         successful: false,
-        walletInvolved: false,
+        walletVerification: false,
         signature,
         solanaAddress,
         error: 'Transaction not found',
@@ -59,7 +59,7 @@ const verifyTransaction = async (req, res) => {
         verified: false,
         exists: true,
         successful: false,
-        walletInvolved: false,
+        walletVerification: false,
         signature,
         solanaAddress,
         error: 'Transaction failed on-chain',
@@ -71,7 +71,7 @@ const verifyTransaction = async (req, res) => {
 
     const walletVerification = accountKeys.includes(solanaAddress);
 
-    // Final response
+    //response
     return res.status(200).json({
       verified: walletVerification,
       exists: true,
